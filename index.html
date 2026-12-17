@@ -7,37 +7,78 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@300;500;700;900&family=Nunito+Sans:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-300.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-500.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-700.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-900.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
 :root{--emerald:#00A499;--white:#FFFFFF;--blue:#20419A;--purple:#763F98;--yellow:#FDB924;--lime:#BFD730;--ink:#18243b;--pale:#e8f5f3;--line:#c9d9d7;--font:'Museo Sans',Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:var(--font)}button,input{font:inherit}button{cursor:pointer}#email{text-transform:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font-family:var(--font)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#email{text-transform:none!important}
 .topbar{background:var(--emerald);color:#fff;padding:22px 5vw 18px;border-bottom:8px solid var(--yellow)}
 .top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.brand{font-size:clamp(19px,3vw,29px);font-weight:900;letter-spacing:.02em;line-height:1.05}.brand small{display:block;font-size:11px;letter-spacing:.22em;font-weight:700;margin-top:8px}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:999px;padding:10px 16px;font-weight:700}nav button:hover,nav button.active{background:#fff;color:var(--emerald)}
+.brand{font-size:clamp(19px,3vw,29px);font-weight:900;letter-spacing:.02em;line-height:1.05}
+.brand small{display:block;font-size:11px;letter-spacing:.22em;font-weight:700;margin-top:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:999px;padding:10px 16px;font-weight:700}
+nav button:hover,nav button.active{background:#fff;color:var(--emerald)}
 main{max-width:1180px;margin:28px auto;padding:0 20px 50px}
 .hero{background:#fff;border:3px solid var(--emerald);border-radius:34px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:20px;bottom:-55px;font-size:190px;color:#e6f3f1;z-index:0}.hero-copy,.hero-art{position:relative;z-index:1}
+.hero:after{content:"✦";position:absolute;right:20px;bottom:-55px;font-size:190px;color:#e6f3f1;z-index:0}
+.hero-copy,.hero-art{position:relative;z-index:1}
 .kicker{color:var(--purple);font-size:12px;font-weight:900;letter-spacing:.08em}
-h1,h2,h3{font-family:'Museo Sans',var(--font);margin:0 0 12px}h1{font-size:clamp(36px,5vw,62px);line-height:1.02;font-weight:900;color:var(--blue)}h2{font-size:clamp(25px,3vw,34px);color:var(--blue)}h3{font-size:21px;color:var(--blue)}
-p{line-height:1.6}.hero p{max-width:600px;color:#4d5b70}
-.hero-art{background:var(--blue);border-radius:26px;padding:28px;text-align:center;color:#fff;box-shadow:10px 10px 0 var(--yellow)}.hero-art .symbols{font-size:64px;letter-spacing:8px}.hero-art strong{display:block;font-size:16px;letter-spacing:.13em;margin-top:12px}
-.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:900;background:var(--blue);color:#fff}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.yellow{background:var(--yellow);color:#302000}.btn.green{background:var(--emerald)}.btn.purple{background:var(--purple)}.btn.outline{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px;flex-wrap:wrap}
+h1,h2,h3{font-family:'Museo Sans',var(--font);margin:0 0 12px}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;font-weight:900;color:var(--blue)}
+h2{font-size:clamp(25px,3vw,34px);color:var(--blue)}
+h3{font-size:21px;color:var(--blue)}
+.hero h1 .heading-line{white-space:nowrap}
+p{line-height:1.6}
+.hero p{max-width:600px;color:#4d5b70}
+.hero-art{background:var(--blue);border-radius:26px;padding:28px;text-align:center;color:#fff;box-shadow:10px 10px 0 var(--yellow)}
+.hero-art .symbols{font-size:64px;letter-spacing:8px}
+.hero-art strong{display:block;font-size:16px;letter-spacing:.13em;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:900;background:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.yellow{background:var(--yellow);color:#302000}
+.btn.green{background:var(--emerald)}
+.btn.purple{background:var(--purple)}
+.btn.outline{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.section{margin-top:28px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px;flex-wrap:wrap}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .game-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;min-height:235px;box-shadow:0 8px 22px #20419a10}
-.game-card .emoji{font-size:40px}.game-card p{color:#58677c;flex:1}.chip{display:inline-block;background:#e8f5f3;color:#007c73;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.08em;align-self:flex-start;margin:10px 0}
-.panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px}.hidden{display:none!important}
+.game-card .emoji{font-size:40px}
+.game-card p{color:#58677c;flex:1}
+.chip{display:inline-block;background:#e8f5f3;color:#007c73;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.08em;align-self:flex-start;margin:10px 0}
+.panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px}
+.hidden{display:none!important}
 .notice{background:#fff8e7;border-left:5px solid var(--yellow);padding:12px 15px;border-radius:8px;color:#57431a;font-size:13px}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.timer{font-size:19px;font-weight:900;color:var(--purple);font-variant-numeric:tabular-nums}
-.clue-list{display:grid;gap:10px}.clue{border:1px solid var(--emerald);border-radius:10px;padding:11px}.clue label{display:block;font-size:13px;font-weight:900;margin-bottom:7px}.clue input{width:100%;padding:10px;border:1px solid #b8c9c7;border-radius:8px;text-transform:uppercase}
-.wordbank{display:flex;gap:7px;flex-wrap:wrap}.wordtag{border-radius:99px;background:#e9eef9;color:var(--blue);font-size:12px;font-weight:900;padding:7px 10px}.wordtag.found{background:#dcf4e5;color:#167143;text-decoration:line-through}
-.letter-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;max-width:680px;margin:18px auto}.cross-grid{display:grid;gap:2px;justify-content:center;margin:18px auto;overflow-x:auto}.cross-cell{position:relative;aspect-ratio:1;min-width:18px;max-width:34px;background:#fff;border:1px solid #aebbc9}.cross-cell.block{background:#25344b;border-color:#25344b}.cross-cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:900;font-size:clamp(10px,1.5vw,16px);padding:0;color:#17243a}.cross-cell .num{position:absolute;top:1px;left:2px;font-size:8px;color:#64748b;pointer-events:none}.letter{aspect-ratio:1;border:1px solid #c6d3e7;border-radius:5px;background:#f5f7fc;color:var(--blue);font-weight:900;padding:0;font-size:clamp(10px,1.8vw,16px)}.letter.pick{background:var(--yellow);color:#222}.letter.hit{background:#c9efd5;color:#176a3c}
-.result{text-align:center;padding:35px}.score{font-size:58px;font-weight:900;color:var(--purple)}.muted{color:#66748a}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}
+.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.timer{font-size:19px;font-weight:900;color:var(--purple);font-variant-numeric:tabular-nums}
+.clue-list{display:grid;gap:10px}
+.clue{border:1px solid var(--emerald);border-radius:10px;padding:11px}
+.clue label{display:block;font-size:13px;font-weight:900;margin-bottom:7px}
+.clue input{width:100%;padding:10px;border:1px solid #b8c9c7;border-radius:8px;text-transform:uppercase}
+.wordbank{display:flex;gap:7px;flex-wrap:wrap}
+.wordtag{border-radius:99px;background:#e9eef9;color:var(--blue);font-size:12px;font-weight:900;padding:7px 10px}
+.wordtag.found{background:#dcf4e5;color:#167143;text-decoration:line-through}
+.letter-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;max-width:680px;margin:18px auto}
+.cross-grid{display:grid;gap:2px;justify-content:center;margin:18px auto;overflow-x:auto}
+.cross-cell{position:relative;aspect-ratio:1;min-width:18px;max-width:34px;background:#fff;border:1px solid #aebbc9}
+.cross-cell.block{background:#25344b;border-color:#25344b}
+.cross-cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:900;font-size:clamp(10px,1.5vw,16px);padding:0;color:#17243a}
+.cross-cell .num{position:absolute;top:1px;left:2px;font-size:8px;color:#64748b;pointer-events:none}
+.letter{aspect-ratio:1;border:1px solid #c6d3e7;border-radius:5px;background:#f5f7fc;color:var(--blue);font-weight:900;padding:0;font-size:clamp(10px,1.8vw,16px)}
+.letter.pick{background:var(--yellow);color:#222}
+.letter.hit{background:#c9efd5;color:#176a3c}
+.result{text-align:center;padding:35px}
+.score{font-size:58px;font-weight:900;color:var(--purple)}
+.muted{color:#66748a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}.game-layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
 @media(max-width:480px){main{padding:0 12px 35px}.letter-grid{gap:2px}.letter{border-radius:3px}.panel{padding:15px}}
@@ -45,12 +86,12 @@ footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 </head>
 <body>
 <header class="topbar"><div class="top-inner">
-<div class="brand">SOCIAL PERFORMANCE<br>BRAINBLITZ ✦<small>SPOT IT · CRACK IT · SOLVE IT</small></div>
+<div class="brand">Social Performance<br>BrainBlitz ✦<small>Spot It Crack It Solve It</small></div>
 <nav><button class="active" data-page="home">HOME</button><button data-page="games">GAMES</button><button data-page="register">REGISTER</button><button id="adminNav" data-page="admin" class="hidden">ADMIN</button></nav>
 </div></header>
 <main>
 <section id="home">
-<div class="hero"><div class="hero-copy"><div class="kicker">A PETRONAS GHSE WORD CHALLENGE</div><h1>Social<br>Performance<br>BrainBlitz.</h1><p>Explore important GHSE topics through two interactive word games. Each player receives a randomly assigned puzzle version for each category.</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols">🧩 🔎 🏆</div><strong>SPOT IT · CRACK IT · SOLVE IT</strong></div></div>
+<div class="hero"><div class="hero-copy"><div class="kicker">A PETRONAS GHSE word challenge</div><h1><span class="heading-line">Social Performance</span><br>BrainBlitz.</h1><p>Explore important GHSE topics through two interactive word games. Each player receives a randomly assigned puzzle version for each category.</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols">🧩 🔎 🏆</div><strong>Spot It Crack It Solve It</strong></div></div>
 <div class="section notice"><strong>IMPORTANT PLAYER NOTE:</strong> One submission is allowed per account for each game category. Once you submit a Crossword or Word Search result, you cannot submit another attempt in that category using the same account. Your score is checked and recorded securely in the competition database.</div>
 </section>
 
@@ -76,7 +117,7 @@ footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 </section>
 
 <section id="games" class="hidden">
-<div class="section-head"><div><div class="kicker">GAME CENTRE</div><h2>Select a challenge</h2><p class="muted">The game randomly selects one of the two puzzle versions.</p></div></div>
+<div class="section-head"><div><div class="kicker">Game Centre</div><h2>Select a Challenge</h2><p class="muted">The game randomly selects one of the two puzzle versions.</p></div></div>
 <div class="cards"><article class="game-card"><div class="emoji">🧩</div><h3>Crossword</h3><p>Cross & Conquer OR ILO – 11 Forced Labour Indicators.</p><button class="btn purple" onclick="begin('cross')">START CROSSWORD</button></article><article class="game-card"><div class="emoji">🔎</div><h3>Word Search</h3><p>A Journey Through Words OR The Ultimate Word Hunt.</p><button class="btn green" onclick="begin('search')">START WORD SEARCH</button></article></div>
 </section>
 <section id="admin" class="hidden">
@@ -120,9 +161,9 @@ footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 </section>
 <section id="result" class="hidden"><div class="panel result"><div style="font-size:48px">🏆</div><div class="kicker">CHALLENGE COMPLETE</div><h2 id="resultTitle">Your result</h2><div class="score" id="score">0%</div><p id="resultDetails" class="muted"></p><div class="row" style="justify-content:center"><button class="btn" onclick="show('games')">BACK TO GAMES</button><button class="btn outline" onclick="show('home')">HOME</button></div></div></section>
 </main>
-<footer>SOCIAL PERFORMANCE BRAINBLITZ · PETRONAS COLOUR PALETTE</footer>
-
+<footer>Social Performance BrainBlitz · PETRONAS Colour Palette</footer>
 <script>
+
 const SUPABASE_URL = "https://fvoghsyomrhxggzljvmh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Cdtma2LoVz56wwzOgyMlDA_il0WynU0";
 if (!window.supabase) {
