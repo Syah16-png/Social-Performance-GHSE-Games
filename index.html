@@ -1,231 +1,9 @@
-
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Social Performance BrainBlitz</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>
-@font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-300.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-500.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-700.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Museo Sans';src:url('fonts/MuseoSans-900.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
-:root{--emerald:#00A499;--white:#FFFFFF;--blue:#20419A;--purple:#763F98;--yellow:#FDB924;--lime:#BFD730;--ink:#18243b;--pale:#e8f5f3;--line:#c9d9d7;--font:'Museo Sans',Arial,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--pale);color:var(--ink);font-family:var(--font)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-#email{text-transform:none!important}
-.topbar{background:var(--emerald);color:#fff;padding:22px 5vw 18px;border-bottom:8px solid var(--yellow)}
-.top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.brand{font-size:clamp(19px,3vw,29px);font-weight:900;letter-spacing:.02em;line-height:1.05}
-.brand-tagline{display:flex;align-items:center;gap:9px;font-family:'Museo Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;margin-top:8px}
-.brand-tagline span:not(:last-child)::after{content:'|';color:var(--yellow);margin-left:9px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:999px;padding:10px 16px;font-weight:700}
-nav button:hover,nav button.active{background:#fff;color:var(--emerald)}
-main{max-width:1180px;margin:28px auto;padding:0 20px 50px}
-.hero{background:#fff;border:3px solid var(--emerald);border-radius:34px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:20px;bottom:-55px;font-size:190px;color:#e6f3f1;z-index:0}
-.hero-copy,.hero-art{position:relative;z-index:1}
-.kicker{color:var(--purple);font-size:12px;font-weight:900;letter-spacing:.08em}
-h1,h2,h3{font-family:'Museo Sans',var(--font);margin:0 0 12px}
-h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;font-weight:900;color:var(--blue)}
-h2{font-size:clamp(25px,3vw,34px);color:var(--blue)}
-h3{font-size:21px;color:var(--blue)}
-.hero h1 .heading-line{white-space:nowrap}
-p{line-height:1.6}
-.hero p{max-width:600px;color:#4d5b70}
-.hero-art{background:var(--blue);border-radius:26px;padding:28px;text-align:center;color:#fff;box-shadow:10px 10px 0 var(--yellow)}
-.hero-art .symbols{display:flex;justify-content:space-evenly;align-items:center;gap:24px;font-size:58px;letter-spacing:0;margin-bottom:22px}
-.hero-tagline{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-family:'Museo Sans',sans-serif;font-size:15px;font-weight:900;letter-spacing:.06em;color:#fff}
-.hero-tagline span:not(:last-child)::after{content:'|';margin-left:12px;color:var(--yellow)}
-.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:900;background:var(--blue);color:#fff}
-.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.btn.yellow{background:var(--yellow);color:#302000}
-.btn.green{background:var(--emerald)}
-.btn.purple{background:var(--purple)}
-.btn.outline{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.section{margin-top:28px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px;flex-wrap:wrap}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.game-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;min-height:235px;box-shadow:0 8px 22px #20419a10}
-.game-card .emoji{font-size:40px}
-.game-card p{color:#58677c;flex:1}
-.chip{display:inline-block;background:#e8f5f3;color:#007c73;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.08em;align-self:flex-start;margin:10px 0}
-.panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px}
-.hidden{display:none!important}
-.notice{background:#fff8e7;border-left:5px solid var(--yellow);padding:12px 15px;border-radius:8px;color:#57431a;font-size:13px}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}
-.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
-.timer{font-size:19px;font-weight:900;color:var(--purple);font-variant-numeric:tabular-nums}
-.clue-list{display:grid;gap:10px}
-.clue{border:1px solid var(--emerald);border-radius:10px;padding:11px}
-.clue label{display:block;font-size:13px;font-weight:900;margin-bottom:7px}
-.clue input{width:100%;padding:10px;border:1px solid #b8c9c7;border-radius:8px;text-transform:uppercase}
-#register > .panel {
-  width: 100%;
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 28px;
-}
-
-#register .clue {
-  display: block;
-  width: 100%;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  margin: 0 0 18px;
-  background: transparent;
-}
-
-#register .clue label {
-  display: block;
-  width: 100%;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--blue);
-}
-
-#register .clue input {
-  display: block;
-  width: 100%;
-  height: 45px;
-  padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  font-size: 14px;
-  text-transform: none;
-}
-
-#register .clue input:focus {
-  outline: none;
-  border-color: var(--emerald);
-  box-shadow: 0 0 0 3px #00A49920;
-}
-
-#register .panel .panel {
-  margin-top: 22px !important;
-  padding: 20px;
-}
-
-#register .row {
-  margin: 12px 0;
-}
-
-@media(max-width:480px) {
-  #register > .panel {
-    padding: 18px;
-  }
-}
-
-.wordbank{display:flex;gap:7px;flex-wrap:wrap}
-.wordtag{border-radius:99px;background:#e9eef9;color:var(--blue);font-size:12px;font-weight:900;padding:7px 10px}
-.wordtag.found{background:#dcf4e5;color:#167143;text-decoration:line-through}
-.letter-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;max-width:680px;margin:18px auto}
-.cross-grid{display:grid;gap:2px;justify-content:center;margin:18px auto;overflow-x:auto}
-.cross-cell{position:relative;aspect-ratio:1;min-width:18px;max-width:34px;background:#fff;border:1px solid #aebbc9}
-.cross-cell.block{background:#25344b;border-color:#25344b}
-.cross-cell input{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:900;font-size:clamp(10px,1.5vw,16px);padding:0;color:#17243a}
-.cross-cell .num{position:absolute;top:1px;left:2px;font-size:8px;color:#64748b;pointer-events:none}
-.letter{aspect-ratio:1;border:1px solid #c6d3e7;border-radius:5px;background:#f5f7fc;color:var(--blue);font-weight:900;padding:0;font-size:clamp(10px,1.8vw,16px)}
-.letter.pick{background:var(--yellow);color:#222}
-.letter.hit{background:#c9efd5;color:#176a3c}
-.result{text-align:center;padding:35px}
-.score{font-size:58px;font-weight:900;color:var(--purple)}
-.muted{color:#66748a}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}.game-layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
-@media(max-width:480px){main{padding:0 12px 35px}.letter-grid{gap:2px}.letter{border-radius:3px}.panel{padding:15px}}
-</style>
-</head>
-<body>
-<header class="topbar"><div class="top-inner">
-<div class="brand">Social Performance<br>BrainBlitz ✦<div class="brand-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div>
-<nav><button class="active" data-page="home">HOME</button><button data-page="games">GAMES</button><button data-page="register">REGISTER</button><button id="adminNav" data-page="admin" class="hidden">ADMIN</button></nav>
-</div></header>
-<main>
-<section id="home">
-<div class="hero"><div class="hero-copy"><div class="kicker">A PETRONAS GHSE word challenge</div><h1><span class="heading-line">Social Performance</span><br>BrainBlitz</h1><p>Explore important GHSE topics through two interactive word games. Each player receives a randomly assigned puzzle version for each category.</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols"><span>🧩</span><span>🔎</span><span>🏆</span></div><div class="hero-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div></div>
-<div class="section notice"><strong>IMPORTANT PLAYER NOTE:</strong> One submission is allowed per account for each game category. Once you submit a Crossword or Word Search result, you cannot submit another attempt in that category using the same account. Your score is checked and recorded securely in the competition database.</div>
-</section>
-
-<section id="register" class="hidden">
-<div class="panel">
- <div class="kicker">PLAYER PROFILE</div><h2>Player details</h2>
- <p class="muted">Players can register without a password or email verification. Administrator access requires a secure email sign-in link.</p>
- <div class="clue"><label for="player">Display name</label><input id="player" placeholder="Enter your display name"></div>
- <div class="clue"><label for="email">Email address (for competition records)</label><input id="email" type="email" autocomplete="email" autocapitalize="none" placeholder="name@example.com"></div>
- <div class="clue"><label for="department">BD / OPU / Department</label><input id="department" placeholder="Enter your department"></div>
- <div class="row">
-  <button class="btn green" onclick="registerPlayer()">CONTINUE AS PLAYER</button>
-  <button class="btn outline" onclick="logoutPlayer()">LOG OUT</button>
- </div>
- <p id="profileMsg" class="muted"></p>
- <div class="panel" style="margin-top:18px;border-color:var(--purple)">
-  <div class="kicker">ADMINISTRATOR ONLY</div><h3>Administrator sign-in</h3>
-  <p class="muted">Only authorised administrator email addresses can request an access link.</p>
-  <button class="btn purple" onclick="adminSignIn()">SEND ADMIN SIGN-IN LINK</button>
- </div>
- <p id="sessionStatus" class="notice">Checking account status…</p>
-</div>
-</section>
-
-<section id="games" class="hidden">
-<div class="section-head"><div><div class="kicker">Game Centre</div><h2>Select a Challenge</h2><p class="muted">The game randomly selects one of the two puzzle versions.</p></div></div>
-<div class="cards"><article class="game-card"><div class="emoji">🧩</div><h3>Crossword</h3><p>Cross & Conquer OR ILO – 11 Forced Labour Indicators.</p><button class="btn purple" onclick="begin('cross')">START CROSSWORD</button></article><article class="game-card"><div class="emoji">🔎</div><h3>Word Search</h3><p>A Journey Through Words OR The Ultimate Word Hunt.</p><button class="btn green" onclick="begin('search')">START WORD SEARCH</button></article></div>
-</section>
-<section id="admin" class="hidden">
- <div class="section-head">
-  <div><div class="kicker">RESTRICTED ACCESS</div><h2>Private Admin Dashboard</h2>
-  <p class="muted">Competition results are visible only to authorised administrators.</p></div>
-  <div class="row"><button class="btn green" onclick="loadAdminResults()">REFRESH RESULTS</button><button class="btn yellow" onclick="exportAdminCSV()">EXPORT CSV</button></div>
- </div>
- <div id="adminMessage" class="notice">Checking administrator access…</div>
- <div id="adminContent" class="hidden">
-  <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0">
-   <div class="panel"><div class="kicker">TOTAL SUBMISSIONS</div><div class="score" style="font-size:34px" id="adminTotal">0</div></div>
-   <div class="panel"><div class="kicker">UNIQUE PLAYERS</div><div class="score" style="font-size:34px" id="adminPlayers">0</div></div>
-   <div class="panel"><div class="kicker">WINS</div><div class="score" style="font-size:34px" id="adminWins">0</div></div>
-  </div>
-  <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0">
-   <div class="panel"><div class="kicker">CROSSWORD LEADERBOARD</div><div id="crossRanking" class="muted">No submissions yet.</div></div>
-   <div class="panel"><div class="kicker">WORD SEARCH LEADERBOARD</div><div id="searchRanking" class="muted">No submissions yet.</div></div>
-  </div>
-  <div class="panel">
-   <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
-    <h3>Player submissions</h3>
-    <input id="adminFilter" placeholder="Search name, email, department or game…" oninput="renderAdminRows()" style="max-width:320px;width:100%;padding:11px;border:1px solid #b8c9c7;border-radius:9px">
-    <select id="adminDepartmentFilter" onchange="renderAdminRows()" style="padding:11px;border:1px solid #b8c9c7;border-radius:9px"><option value="">All departments</option></select>
-    <select id="adminGameFilter" onchange="renderAdminRows()" style="padding:11px;border:1px solid #b8c9c7;border-radius:9px"><option value="">All games</option><option value="cross">Crossword</option><option value="search">Word Search</option></select>
-   </div>
-   <div style="overflow-x:auto;margin-top:14px">
-    <table style="width:100%;border-collapse:collapse;min-width:1000px;font-size:13px">
-     <thead><tr style="background:#e8f5f3;text-align:left">
-      <th style="padding:11px">Player</th><th style="padding:11px">Email</th><th style="padding:11px">BD / OPU / Department</th><th style="padding:11px">Game</th><th style="padding:11px">Puzzle version</th><th style="padding:11px">Score</th><th style="padding:11px">Time</th><th style="padding:11px">Status</th><th style="padding:11px">Submitted</th>
-     </tr></thead><tbody id="adminRows"><tr><td colspan="9" style="padding:16px">No results loaded.</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="play" class="hidden">
-<div class="gamebar"><div><div class="kicker" id="gameKind">CHALLENGE</div><h2 id="puzzleTitle">Puzzle title</h2><p class="muted" id="puzzleSubtitle">One randomly assigned puzzle</p></div><div class="timer">⏱ <span id="clock">00:00</span></div></div>
 <div id="gameArea"></div>
 </section>
 <section id="result" class="hidden"><div class="panel result"><div style="font-size:48px">🏆</div><div class="kicker">CHALLENGE COMPLETE</div><h2 id="resultTitle">Your result</h2><div class="score" id="score">0%</div><p id="resultDetails" class="muted"></p><div class="row" style="justify-content:center"><button class="btn" onclick="show('games')">BACK TO GAMES</button><button class="btn outline" onclick="show('home')">HOME</button></div></div></section>
 </main>
 <footer>Social Performance BrainBlitz · PETRONAS GHSE</footer>
 <script>
-
 const SUPABASE_URL = "https://fvoghsyomrhxggzljvmh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Cdtma2LoVz56wwzOgyMlDA_il0WynU0";
 if (!window.supabase) {
@@ -422,8 +200,7 @@ function renderGame(){
  if(active.kind==='cross')renderCross();
  else renderWordSearch();
 }
-
-function renderCross(){
+  function renderCross(){
  const puzzle=cross[active.version];
  const words=puzzle.clues.map((c,i)=>({
   label:c[0],
@@ -433,8 +210,6 @@ function renderCross(){
   id:i
  }));
 
- // Build a crossword without ever changing a clue's intended direction.
- // Multiple attempts help find a connected layout for each puzzle version.
  const N=31;
 
  function buildAttempt(seedIndex){
@@ -542,7 +317,6 @@ function renderCross(){
   layout=buildAttempt(seedOrder[attempt%seedOrder.length]);
  }
 
- // Fallback: retain all clues in their correct direction.
  if(!layout){
   const grid=Array.from({length:N},()=>Array(N).fill(null));
   const placed=[];
@@ -578,7 +352,6 @@ function renderCross(){
   }
  }));
 
- // Number starting cells in reading order.
  const starts=new Map();
  placed.forEach(w=>{
   const key=w.r+','+w.c;
@@ -682,8 +455,7 @@ function makeGrid(words){
  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c])grid[r][c]=abc[Math.floor(Math.random()*26)];
  return {grid,placements,N};
 }
-
-function renderWordSearch(){
+  function renderWordSearch(){
  let words=wordsets[active.version];
  wordPuzzle=makeGrid(words);
  let html='<div class="game-layout"><div class="panel"><p class="muted">Select the first letter, then the last letter of a hidden word. Words may run horizontally, vertically or diagonally (slanted), forwards or backwards.</p><div class="letter-grid">';
@@ -721,6 +493,7 @@ function pick(i){
   clearPick();pickedLetters=[i];$('L'+i).classList.add('pick');
  }
 }
+
 function sameCells(a,b){
  return a.length===b.length&&a.every((v,i)=>v===b[i]);
 }
@@ -731,3 +504,179 @@ function clearPick(){
 function finishWordSearch(){
  finish({answers:found,total:wordsets[active.version].length});
 }
+
+async function finish(payload){
+ clearInterval(clockHandle);
+ const seconds=Math.max(0,Math.floor((Date.now()-startAt)/1000));
+ $('resultTitle').textContent='Submitting your result…';
+ $('score').textContent='…';
+ $('resultDetails').textContent='Your answers are being checked securely.';
+ show('result');
+
+ const gameId=(active.kind==='cross'?'cross':'search')+'-'+(active.version==='cochr'||active.version==='journey'?'easy':'hard');
+
+ const {data,error}=await supabaseClient.rpc('submit_ghse_attempt',{
+  p_game_id:gameId,
+  p_game_category:active.kind,
+  p_puzzle_version:active.version,
+  p_answers:payload.answers,
+  p_completion_seconds:seconds
+ });
+
+ if(error){
+  $('resultTitle').textContent='Result not submitted';
+  $('score').textContent='—';
+  $('resultDetails').textContent=error.message+' Please contact the competition administrator. If this category was already submitted, another attempt is not allowed.';
+  return;
+ }
+
+ const row=Array.isArray(data)?data[0]:data;
+ const score=Number(row?.score||0);
+ const correct=Number(row?.correct_count||0);
+ const total=Number(row?.total_count||payload.total||0);
+ const status=row?.status||'LOSE';
+
+ $('resultTitle').textContent=status==='WIN'?'Challenge completed — WIN!':'Challenge completed — LOSE';
+ $('score').textContent=score+'%';
+ $('resultDetails').textContent=`${correct} of ${total} correct · ${seconds} seconds · ${status}. Your result has been saved privately.`;
+}
+
+let adminResults=[];
+
+function escHTML(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function prettyGame(row){
+ return row.game_category==='cross'?'Crossword':'Word Search';
+}
+function prettyVersion(value){
+ return ({cochr:'Cross & Conquer',ilo:'ILO – 11 Forced Labour Indicators',journey:'A Journey Through Words',ultimate:'The Ultimate Word Hunt'})[value]||value||'—';
+}
+function formatDuration(value){
+ const s=Number(value||0);
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+
+async function loadAdminResults(){
+ const message=$('adminMessage');
+ message.textContent='Checking administrator permissions and loading results…';
+ $('adminContent').classList.add('hidden');
+
+ if(!isAdmin(currentUser)){
+  message.textContent='Access denied. Sign in using the authorised administrator account.';
+  $('adminNav').classList.add('hidden');
+  return false;
+ }
+
+ const {data,error}=await supabaseClient.rpc('get_admin_results');
+ if(error){
+  message.textContent='Administrator access not available: '+error.message+'. Check the admin SQL function and sign-in session.';
+  $('adminNav').classList.add('hidden');
+  return false;
+ }
+
+ adminResults=Array.isArray(data)?data:[];
+ $('adminNav').classList.remove('hidden');
+ $('adminContent').classList.remove('hidden');
+ message.textContent='Authorised administrator session. These results are private and are not displayed to players.';
+ $('adminTotal').textContent=adminResults.length;
+ $('adminPlayers').textContent=new Set(adminResults.map(r=>r.player_id||r.email)).size;
+ $('adminWins').textContent=adminResults.filter(r=>String(r.status).toUpperCase()==='WIN').length;
+
+ const departments=[...new Set(adminResults.map(r=>String(r.organisation||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const depSelect=$('adminDepartmentFilter');
+ const prior=depSelect.value;
+ depSelect.innerHTML='<option value="">All departments</option>'+departments.map(d=>'<option value="'+escHTML(d)+'">'+escHTML(d)+'</option>').join('');
+ if(departments.includes(prior))depSelect.value=prior;
+
+ renderAdminRankings();
+ renderAdminRows();
+ return true;
+}
+
+function rankRows(category){
+ const rows=adminResults.filter(r=>r.game_category===category);
+ const bestByPlayer=new Map();
+
+ for(const r of rows){
+  const key=r.player_id||r.email||r.display_name;
+  const old=bestByPlayer.get(key);
+  const score=Number(r.score)||0;
+  const seconds=Number(r.completion_seconds)||86401;
+  if(!old||score>(Number(old.score)||0)||(score===(Number(old.score)||0)&&seconds<(Number(old.completion_seconds)||86401)))bestByPlayer.set(key,r);
+ }
+ return [...bestByPlayer.values()].sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)||(Number(a.completion_seconds)||0)-(Number(b.completion_seconds)||0));
+}
+
+function renderAdminRankings(){
+ const make=category=>{
+  const rows=rankRows(category);
+  if(!rows.length)return '<p class="muted">No submissions yet.</p>';
+  return '<ol style="padding-left:22px;margin:12px 0">'+rows.slice(0,10).map(r=>'<li style="padding:7px 0;border-bottom:1px solid #e3ecea"><b>'+escHTML(r.display_name||'Player')+'</b> — '+escHTML(r.score)+'% <span class="muted">('+escHTML(formatDuration(r.completion_seconds))+')</span></li>').join('')+'</ol><small class="muted">Ranked by highest score, then fastest completion. Best result per player.</small>';
+ };
+ $('crossRanking').innerHTML=make('cross');
+ $('searchRanking').innerHTML=make('search');
+}
+
+function renderAdminRows(){
+ const filter=($('adminFilter')?.value||'').trim().toLowerCase();
+ const department=$('adminDepartmentFilter')?.value||'';
+ const game=$('adminGameFilter')?.value||'';
+
+ const rows=adminResults.filter(r=>
+  (!department||String(r.organisation||'')===department)&&
+  (!game||r.game_category===game)&&[
+   r.display_name,r.email,r.organisation,r.game_category,r.game_id,r.puzzle_version,r.status
+  ].some(v=>String(v||'').toLowerCase().includes(filter))
+ );
+
+ $('adminRows').innerHTML=rows.length?rows.map(r=>`<tr style="border-bottom:1px solid #dce5e4">
+  <td style="padding:11px">${escHTML(r.display_name)}</td>
+  <td style="padding:11px">${escHTML(r.email)}</td>
+  <td style="padding:11px">${escHTML(r.organisation)}</td>
+  <td style="padding:11px">${escHTML(prettyGame(r))}</td>
+  <td style="padding:11px">${escHTML(prettyVersion(r.puzzle_version))}</td>
+  <td style="padding:11px;font-weight:900">${escHTML(r.score)}%</td>
+  <td style="padding:11px">${escHTML(formatDuration(r.completion_seconds))}</td>
+  <td style="padding:11px"><b style="color:${String(r.status).toUpperCase()==='WIN'?'#167143':'#a34b26'}">${escHTML(r.status)}</b></td>
+  <td style="padding:11px">${escHTML(r.created_at?new Date(r.created_at).toLocaleString():'—')}</td>
+ </tr>`).join(''):'<tr><td colspan="9" style="padding:16px">No matching submissions.</td></tr>';
+}
+
+function exportAdminCSV(){
+ if(!adminResults.length){alert('There are no results to export yet.');return}
+ const columns=['display_name','email','organisation','game_category','game_id','puzzle_version','score','completion_seconds','status','created_at'];
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=[columns.join(','),...adminResults.map(r=>columns.map(k=>quote(r[k])).join(','))].join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;
+ a.download='GHSE_Games_Private_Results.csv';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+const originalShow=show;
+show=function(page){
+ originalShow(page);
+ if(page==='admin')loadAdminResults();
+};
+
+setupPlayer();
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ if(currentUser){
+  player=player||currentUser.user_metadata?.display_name||'Player';
+  dept=dept||currentUser.user_metadata?.organisation||'';
+  localStorage.setItem('ghse_player',player);
+  localStorage.setItem('ghse_dept',dept);
+ }
+ refreshAuth();
+ if(!currentUser){
+  $('adminNav').classList.add('hidden');
+  adminResults=[];
+ }
+});
+</script>
+</body>
+</html>
