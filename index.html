@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -21,7 +22,8 @@ button{cursor:pointer}
 .topbar{background:var(--emerald);color:#fff;padding:22px 5vw 18px;border-bottom:8px solid var(--yellow)}
 .top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{font-size:clamp(19px,3vw,29px);font-weight:900;letter-spacing:.02em;line-height:1.05}
-.brand small{display:block;font-size:11px;letter-spacing:.22em;font-weight:700;margin-top:8px}
+.brand-tagline{display:flex;align-items:center;gap:9px;font-family:'Museo Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;margin-top:8px}
+.brand-tagline span:not(:last-child)::after{content:'|';color:var(--yellow);margin-left:9px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:999px;padding:10px 16px;font-weight:700}
 nav button:hover,nav button.active{background:#fff;color:var(--emerald)}
@@ -38,8 +40,9 @@ h3{font-size:21px;color:var(--blue)}
 p{line-height:1.6}
 .hero p{max-width:600px;color:#4d5b70}
 .hero-art{background:var(--blue);border-radius:26px;padding:28px;text-align:center;color:#fff;box-shadow:10px 10px 0 var(--yellow)}
-.hero-art .symbols{font-size:64px;letter-spacing:8px}
-.hero-art strong{display:block;font-size:16px;letter-spacing:.13em;margin-top:12px}
+.hero-art .symbols{display:flex;justify-content:space-evenly;align-items:center;gap:24px;font-size:58px;letter-spacing:0;margin-bottom:22px}
+.hero-tagline{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-family:'Museo Sans',sans-serif;font-size:15px;font-weight:900;letter-spacing:.06em;color:#fff}
+.hero-tagline span:not(:last-child)::after{content:'|';margin-left:12px;color:var(--yellow)}
 .btn{border:0;border-radius:12px;padding:12px 19px;font-weight:900;background:var(--blue);color:#fff}
 .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .btn.yellow{background:var(--yellow);color:#302000}
@@ -86,12 +89,12 @@ footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 </head>
 <body>
 <header class="topbar"><div class="top-inner">
-<div class="brand">Social Performance<br>BrainBlitz ✦<small>Spot It Crack It Solve It</small></div>
+<div class="brand">Social Performance<br>BrainBlitz ✦<div class="brand-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div>
 <nav><button class="active" data-page="home">HOME</button><button data-page="games">GAMES</button><button data-page="register">REGISTER</button><button id="adminNav" data-page="admin" class="hidden">ADMIN</button></nav>
 </div></header>
 <main>
 <section id="home">
-<div class="hero"><div class="hero-copy"><div class="kicker">A PETRONAS GHSE word challenge</div><h1><span class="heading-line">Social Performance</span><br>BrainBlitz.</h1><p>Explore important GHSE topics through two interactive word games. Each player receives a randomly assigned puzzle version for each category.</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols">🧩 🔎 🏆</div><strong>Spot It Crack It Solve It</strong></div></div>
+<div class="hero"><div class="hero-copy"><div class="kicker">A PETRONAS GHSE word challenge</div><h1><span class="heading-line">Social Performance</span><br>BrainBlitz.</h1><p>Explore important GHSE topics through two interactive word games. Each player receives a randomly assigned puzzle version for each category.</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols"><span>🧩</span><span>🔎</span><span>🏆</span></div><div class="hero-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div></div>
 <div class="section notice"><strong>IMPORTANT PLAYER NOTE:</strong> One submission is allowed per account for each game category. Once you submit a Crossword or Word Search result, you cannot submit another attempt in that category using the same account. Your score is checked and recorded securely in the competition database.</div>
 </section>
 
@@ -331,6 +334,7 @@ function renderCross(){
     if(canPlace(w,r,c,dir)!==null){best={r,c,dir,score:0};break outer}
    }
   }
+
   if(!best)continue;
   let dr=best.dir==='V'?1:0,dc=best.dir==='H'?1:0;
   for(let k=0;k<w.answer.length;k++){let rr=best.r+dr*k,cc=best.c+dc*k;if(!grid[rr][cc])grid[rr][cc]={ch:w.answer[k],answers:[]};grid[rr][cc].answers.push(w.id)}
@@ -340,7 +344,6 @@ function renderCross(){
  grid.forEach((row,r)=>row.forEach((cell,c)=>{if(cell){minR=Math.min(minR,r);minC=Math.min(minC,c);maxR=Math.max(maxR,r);maxC=Math.max(maxC,c)}}));
  let nums={},num=1;placed.sort((a,b)=>a.id-b.id).forEach(w=>{nums[w.r+','+w.c]=num++});
  let html='<div class="game-layout"><div class="panel"><h3>Fill in the crossword</h3><p class="muted">Enter letters directly into the numbered crossword squares. Crossing answers share the same squares.</p><div class="cross-grid" id="crossGrid" style="grid-template-columns:repeat('+(maxC-minC+1)+',minmax(18px,1fr));max-width: min(100%, '+((maxC-minC+1)*34)+'px)">';
-
  for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++){
   let cell=grid[r][c],id='C'+r+'_'+c;
   if(!cell)html+='<div class="cross-cell block"></div>';
