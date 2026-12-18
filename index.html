@@ -363,8 +363,32 @@ async function adminSignIn(){
   : 'Administrator sign-in link sent. Open the email on this device to complete admin sign-in.';
 }
 
- async function savePlayerProfile(){   if(!currentUser) {     throw new Error('No authenticated user session found.');   }    const {data, error} = await supabaseClient     .from('players')     .upsert({       id: currentUser.id,       display_name: player,       organisation: dept,       email: localStorage.getItem('ghse_email') || ''     }, {       onConflict: 'id'     })     .select();    if(error) {     console.error('SUPABASE PROFILE ERROR:', error);     throw new Error(error.message);   }    console.log('PLAYER PROFILE SAVED:', data);   return true; }
- if(!currentUser)return false;
+
+async function savePlayerProfile() {
+    if (!currentUser) {
+        throw new Error('No authenticated user session found.');
+    }
+
+    const { data, error } = await supabaseClient
+        .from('players')
+        .upsert({
+            id: currentUser.id,
+            display_name: player,
+            organisation: dept,
+            email: localStorage.getItem('ghse_email') || ''
+        }, {
+            onConflict: 'id'
+        });
+
+    if (error) {
+        console.error('SUPABASE PROFILE ERROR:', error);
+        throw new Error(error.message);
+    }
+
+    console.log('PLAYER PROFILE SAVED:', data);
+    return true;
+}
+
  const {error}=await supabaseClient.from('players').upsert({
   id:currentUser.id,
   display_name:player,
