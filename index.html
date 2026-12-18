@@ -678,7 +678,78 @@ function finishWordSearch(){
  finish({answers:found,total:wordsets[active.version].length});
 }
 
-async function finish(payload){if(!supabaseClient){alert('Your result cannot be saved because the game service is disconnected.');return}clearInterval(clockHandle);const seconds=Math.max(0,Math.floor((Date.now()-startAt)/1000));$('resultTitle').textContent='Submitting your result…';$('score').textContent='…';$('resultDetails').textContent='Your answers are being checked securely.';show('result');const gameId=(active.kind==='cross'?'cross':'search')+'-'+(active.version==='cochr'||active.version==='journey'?'easy':'hard');const {data,error}=await supabaseClient.rpc('submit_ghse_attempt',{p_game_id:gameId,p_game_category:active.kind,p_puzzle_version:active.version,p_answers:payload.answers,p_completion_seconds:seconds});if(error){$('resultTitle').textContent='Result not submitted';$('score').textContent='—';$('resultDetails').textContent=error.message+' Please contact the competition administrator. If this category was already submitted, another attempt is not allowed.';return}const row=Array.isArray(data)?data[0]:data;const score=Number(row?.score||0),correct=Number(row?.correct_count||0),total=Number(row?.total_count||payload.total||0),status=row?.status||'LOSE';$('resultTitle').textContent=status==='WIN'?'Challenge completed — WIN!':'Challenge completed — LOSE';$('score').textContent=score+'%';$('resultDetails').textContent=`${correct} of ${total} correct · ${seconds} seconds · ${status}. Your result has been saved privately.`}
+async function finish(payload) {
+    if (!supabaseClient) {
+        alert('Your result cannot be saved because the game service is disconnected.');
+        return;
+    }
+
+    clearInterval(clockHandle);
+
+    const seconds = Math.max(
+        0,
+        Math.floor((Date.now() - startAt) / 1000)
+    );
+
+    $('resultTitle').textContent = 'Submitting your result…';
+    $('score').textContent = '…';
+    $('resultDetails').textContent =
+        'Your answers are being checked securely.';
+
+    show('result');
+
+    const gameId =
+        (active.kind === 'cross' ? 'cross' : 'search') +
+        '-' +
+        (active.version === 'cochr' || active.version === 'journey'
+            ? 'easy'
+            : 'hard');
+
+    const { data, error } = await supabaseClient.rpc(
+        'submit_ghse_attempt',
+        {
+            p_game_id: gameId,
+            p_game_category: active.kind,
+            p_puzzle_version: active.version,
+            p_answers: payload.answers,
+            p_completion_seconds: seconds
+        }
+    );
+
+    if (error) {
+        $('resultTitle').textContent = 'Result not submitted';
+        $('score').textContent = '—';
+
+        $('resultDetails').textContent =
+            error.message +
+            ' Please contact the competition administrator. If this category was already submitted, another attempt is not allowed.';
+
+        return;
+    }
+
+    const row = Array.isArray(data) ? data[0] : data;
+
+    const score = Number(row?.score || 0);
+    const correct = Number(row?.correct_count || 0);
+    const total = Number(row?.total_count || payload.total || 0);
+
+    // Challenge completion status
+    let challengeStatus;
+
+    if (score >= 50 && score <= 100) {
+        challengeStatus = 'Challenge Completed';
+    } else {
+        challengeStatus = 'Challenge Incompleted';
+    }
+
+    // Display result
+    $('resultTitle').textContent = challengeStatus;
+
+    $('score').textContent = score + '%';
+
+    $('resultDetails').textContent =
+        `${correct} of ${total} correct · ${seconds} seconds. Your result has been saved privately.`;
+}
 
 let adminResults = [];
 function escHTML(value){
