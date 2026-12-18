@@ -634,7 +634,7 @@ function renderWordSearch(){
  wordPuzzle=makeGrid(words);
  let html='<div class="game-layout"><div class="panel"><p class="muted">Select the first letter, then the last letter of a hidden word. Words may run horizontally, vertically or diagonally (slanted), forwards or backwards.</p><div class="letter-grid">';
  wordPuzzle.grid.flat().forEach((ch,i)=>html+=`<button class="letter" id="L${i}" onclick="pick(${i})">${ch}</button>`);
- html+='</div><div class="row" style="justify-content:center"><button class="btn green" onclick="clearPick()">CLEAR SELECTION</button><button class="btn" onclick="finishWordSearch()">SUBMIT FOUND WORDS</button></div></div><aside class="panel"><div class="kicker">WORDS TO FIND</div><h3>'+(active.version==='journey'?'A Journey Through Words':'The Ultimate Word Hunt')+'</h3><div class="wordbank">'+words.map(w=>`<span class="wordtag" id="W${w}">${w}</span>`).join('')+'</div><p class="muted" style="margin-top:15px"><b id="foundCount">0</b> / ${words.length} found</p></aside></div>';
+ html+='</div><div class="row" style="justify-content:center"><button class="btn green" onclick="clearPick()">CLEAR SELECTION</button><button class="btn" onclick="finishWordSearch()">SUBMIT FOUND WORDS</button></div></div><aside class="panel"><div class="kicker">WORDS TO FIND</div><h3>'+(active.version==='journey'?'A Journey Through Words':'The Ultimate Word Hunt')+'</h3><div class="wordbank">'+words.map(w=>`<span class="wordtag" id="W${w}">${w}</span>`).join('')+'</div><p class="muted" style="margin-top:15px"><b id="foundCount">0</b>/14 words found</p></aside></div>';
  $('gameArea').innerHTML=html;
 }
 
