@@ -389,15 +389,6 @@ async function savePlayerProfile() {
     return true;
 }
 
- const {error}=await supabaseClient.from('players').upsert({
-  id:currentUser.id,
-  display_name:player,
-  organisation:dept,
-  email:localStorage.getItem('ghse_email')||''
- },{onConflict:'id'});
- if(error){console.error(error);return false}
- return true;
-}
 
 async function logoutPlayer(){
  if(!supabaseClient){currentUser=null;$('profileMsg').textContent='Game service is not connected.';return}
