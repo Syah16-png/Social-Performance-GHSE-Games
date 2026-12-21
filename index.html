@@ -678,6 +678,7 @@ function finishWordSearch(){
  finish({answers:found,total:wordsets[active.version].length});
 }
 
+
 async function finish(payload) {
     if (!supabaseClient) {
         alert('Your result cannot be saved because the game service is disconnected.');
@@ -691,7 +692,7 @@ async function finish(payload) {
         Math.floor((Date.now() - startAt) / 1000)
     );
 
-    $('resultTitle').textContent = 'Submitting your result…';
+    $('resultTitle').textContent = 'Checking your result…';
     $('score').textContent = '…';
     $('resultDetails').textContent =
         'Your answers are being checked securely.';
@@ -719,36 +720,42 @@ async function finish(payload) {
     if (error) {
         $('resultTitle').textContent = 'Result not submitted';
         $('score').textContent = '—';
-
         $('resultDetails').textContent =
             error.message +
-            ' Please contact the competition administrator. If this category was already submitted, another attempt is not allowed.';
-
+            ' Please contact the competition administrator.';
         return;
     }
 
     const row = Array.isArray(data) ? data[0] : data;
 
-    const score = Number(row?.score || 0);
-    const correct = Number(row?.correct_count || 0);
-    const total = Number(row?.total_count || payload.total || 0);
-
-    // Challenge completion status
-    let challengeStatus;
-
-    if (score >= 50 && score <= 100) {
-        challengeStatus = 'Challenge Completed';
-    } else {
-        challengeStatus = 'Challenge Incompleted';
+    if (!row || row.success === false) {
+        $('resultTitle').textContent = 'Result unavailable';
+        $('score').textContent = '—';
+        $('resultDetails').textContent =
+            'The database did not return a valid result. Please contact the administrator.';
+        return;
     }
 
-    // Display result
-    $('resultTitle').textContent = challengeStatus;
+    const score = Number(row.score ?? 0);
+    const correct = Number(row.correct_count ?? 0);
+    const total = Number(row.total_count ?? payload.total ?? 0);
 
+    const challengeStatus =
+        score >= 50 ? 'Challenge Completed' : 'Challenge Incompleted';
+
+    $('resultTitle').textContent = challengeStatus;
     $('score').textContent = score + '%';
 
-    $('resultDetails').textContent =
-        `${correct} of ${total} correct · ${seconds} seconds. Your result has been saved privately.`;
+    if (row.already_submitted === true) {
+        $('resultDetails').textContent =
+            `Your official result was already recorded. ` +
+            `This replay does not replace your first submission. ` +
+            `Official score: ${correct} of ${total} correct (${score}%).`;
+    } else {
+        $('resultDetails').textContent =
+            `${correct} of ${total} correct · ${seconds} seconds. ` +
+            `Your official result has been saved privately.`;
+    }
 }
 
 let adminResults = [];
