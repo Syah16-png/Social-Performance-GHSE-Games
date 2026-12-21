@@ -165,13 +165,7 @@ footer{text-align:center;color:#66748a;padding:25px;font-size:12px}
 </div></header>
 <main>
 <section id="home">
-<div class="hero"><div class="hero-copy"><div class="hero">       <h1><span class="heading-line">Social Performance</span><br>BrainBlitz</h1><h1><span class="heading-line">Social Performance</span><br>BrainBlitz</h1>
-<p>Think you know your Social Performance and Human Rights? Put your knowledge to the test with two fun word games! Enjoy the challenge, learn along the way and see how much you know.</p>
-
-<p>Each player will be randomly assigned a puzzle version for each category. Complete all puzzles correctly and as quickly as you can for a better chance of winning!</p>
-
-<p>Good luck and have fun!</p>
-<div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols"><span>🧩</span><span>🔎</span><span>🏆</span></div><div class="hero-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div></div>
+</div><h1><span class="heading-line">Social Performance</span><br>BrainBlitz</h1><p>Think you know your Social Performance and Human Rights? Put your knowledge to the test with two fun word games! enjoy the challenge, learn along the way and see how much you know. each player will be randomly assigned a puzzle cersion for each category. Complete all puzzles correctly and as quickly as you can for a better chance of winning! Good luck & have fun!</p><div class="row"><button class="btn yellow" onclick="show('games')">START PLAYING →</button><button class="btn outline" onclick="show('register')">PLAYER PROFILE</button></div></div><div class="hero-art"><div class="symbols"><span>🧩</span><span>🔎</span><span>🏆</span></div><div class="hero-tagline"><span>Spot It</span><span>Crack It</span><span>Solve It</span></div></div></div>
 <div class="section notice"><strong>IMPORTANT PLAYER NOTE:</strong> One submission is allowed per account for each game category. Once you submit a Crossword or Word Search result, you cannot submit another attempt in that category using the same account. Your score is checked and recorded securely in the competition database.</div>
 </section>
 
@@ -684,6 +678,7 @@ function finishWordSearch(){
  finish({answers:found,total:wordsets[active.version].length});
 }
 
+
 async function finish(payload) {
     if (!supabaseClient) {
         alert('Your result cannot be saved because the game service is disconnected.');
@@ -697,7 +692,7 @@ async function finish(payload) {
         Math.floor((Date.now() - startAt) / 1000)
     );
 
-    $('resultTitle').textContent = 'Submitting your result…';
+    $('resultTitle').textContent = 'Checking your result…';
     $('score').textContent = '…';
     $('resultDetails').textContent =
         'Your answers are being checked securely.';
@@ -725,36 +720,42 @@ async function finish(payload) {
     if (error) {
         $('resultTitle').textContent = 'Result not submitted';
         $('score').textContent = '—';
-
         $('resultDetails').textContent =
             error.message +
-            ' Please contact the competition administrator. If this category was already submitted, another attempt is not allowed.';
-
+            ' Please contact the competition administrator.';
         return;
     }
 
     const row = Array.isArray(data) ? data[0] : data;
 
-    const score = Number(row?.score || 0);
-    const correct = Number(row?.correct_count || 0);
-    const total = Number(row?.total_count || payload.total || 0);
-
-    // Challenge completion status
-    let challengeStatus;
-
-    if (score >= 50 && score <= 100) {
-        challengeStatus = 'Challenge Completed';
-    } else {
-        challengeStatus = 'Challenge Incompleted';
+    if (!row || row.success === false) {
+        $('resultTitle').textContent = 'Result unavailable';
+        $('score').textContent = '—';
+        $('resultDetails').textContent =
+            'The database did not return a valid result. Please contact the administrator.';
+        return;
     }
 
-    // Display result
-    $('resultTitle').textContent = challengeStatus;
+    const score = Number(row.score ?? 0);
+    const correct = Number(row.correct_count ?? 0);
+    const total = Number(row.total_count ?? payload.total ?? 0);
 
+    const challengeStatus =
+        score >= 50 ? 'Challenge Completed' : 'Challenge Incompleted';
+
+    $('resultTitle').textContent = challengeStatus;
     $('score').textContent = score + '%';
 
-    $('resultDetails').textContent =
-        `${correct} of ${total} correct · ${seconds} seconds. Your result has been saved privately.`;
+    if (row.already_submitted === true) {
+        $('resultDetails').textContent =
+            `Your official result was already recorded. ` +
+            `This replay does not replace your first submission. ` +
+            `Official score: ${correct} of ${total} correct (${score}%).`;
+    } else {
+        $('resultDetails').textContent =
+            `${correct} of ${total} correct · ${seconds} seconds. ` +
+            `Your official result has been saved privately.`;
+    }
 }
 
 let adminResults = [];
@@ -871,3 +872,6 @@ if(supabaseClient) supabaseClient.auth.onAuthStateChange((_event,session)=>{
 </body>
 </html>
 v
+
+
+
