@@ -396,7 +396,7 @@ async function registerPlayer(){
   $('profileMsg').textContent='Your session started, but your player profile could not be saved. Check the players table permissions.';
   return;
  }
- $('profileMsg').textContent='Player registration complete. You can now play without a password or email verification.';
+ $('profileMsg').textContent='Player registration complete. You can click Games to start play.';
  await refreshAuth();
 }
 
